@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSkip Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: white; font-family: sans-serif; }
+        .status-card { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155; }
+        .btn-glow:active { transform: scale(0.95); }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-6">
+
+    <div class="text-center mb-10">
+        <div class="inline-block p-4 rounded-full bg-red-600 shadow-lg shadow-red-600/20 mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </div>
+        <h1 class="text-3xl font-bold tracking-tight">AutoSkip <span class="text-red-500">PRO</span></h1>
+        <p class="text-slate-400 text-sm">Automação Inteligente para YouTube</p>
+    </div>
+
+    <div class="status-card w-full max-w-sm rounded-3xl p-8 shadow-2xl mb-8">
+        <div class="flex justify-between items-center mb-6">
+            <span class="text-slate-400 font-medium">Status do Serviço</span>
+            <span id="statusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-red-500/10 text-red-500 border border-red-500/20">INATIVO</span>
+        </div>
+        
+        <div class="text-center">
+            <p id="statusText" class="text-slate-300 text-sm mb-6 uppercase tracking-widest">O serviço está pausado</p>
+            
+            <button id="toggleBtn" class="btn-glow w-full bg-red-600 hover:bg-red-500 text-white font-bold py-4 rounded-2xl shadow-xl shadow-red-600/30 transition-all duration-200">
+                INICIAR SERVIÇO
+            </button>
+        </div>
+    </div>
+
+    <div class="w-full max-w-sm bg-slate-800/50 rounded-2xl p-4 border border-slate-700">
+        <h3 class="text-xs font-bold text-slate-400 uppercase mb-2">Como configurar:</h3>
+        <ol class="text-xs text-slate-500 space-y-2">
+            <li>1. Clique no botão acima para ir às configurações.</li>
+            <li>2. Vá em <span class="text-slate-300">Acessibilidade > Aplicativos Instalados</span>.</li>
+            <li>3. Ative a chave do <span class="text-white font-bold">AutoSkip</span>.</li>
+        </ol>
+    </div>
+
+    <script>
+        const btn = document.getElementById('toggleBtn');
+        const badge = document.getElementById('statusBadge');
+        const text = document.getElementById('statusText');
+        let isActive = false;
+
+        btn.addEventListener('click', () => {
+            isActive = !isActive;
+            
+            if(isActive) {
+                btn.innerText = "PARAR SERVIÇO";
+                btn.classList.replace('bg-red-600', 'bg-slate-700');
+                badge.innerText = "ATIVO";
+                badge.classList.replace('text-red-500', 'text-green-500');
+                badge.classList.replace('bg-red-500/10', 'bg-green-500/10');
+                text.innerText = "Monitorando anúncios...";
+                
+                // Comando para o Android (se estiver usando WebView)
+                if(window.Android) { window.Android.startService(); }
+            } else {
+                btn.innerText = "INICIAR SERVIÇO";
+                btn.classList.replace('bg-slate-700', 'bg-red-600');
+                badge.innerText = "INATIVO";
+                badge.classList.replace('text-green-500', 'text-red-500');
+                text.innerText = "O serviço está pausado";
+                
+                if(window.Android) { window.Android.stopService(); }
+            }
+        });
+    </script>
+</body>
+</html>
